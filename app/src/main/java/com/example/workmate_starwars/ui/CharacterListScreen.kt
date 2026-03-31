@@ -28,13 +28,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun CharacterListScreen(
     onCharacterClick: (Int) -> Unit
 ) {
-    val viewModel: CharacterListViewModel = viewModel()
+    val viewModel: CharacterListViewModel = koinViewModel()
     val state = viewModel.state.collectAsState()
 
     Scaffold(

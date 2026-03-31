@@ -14,20 +14,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-@Preview(showBackground = true)
-@Composable
-fun CharacterCardPreview() {
-    CharacterCard(
-        CharacterUiModel(
-            name = "Luke Skywalker",
-            height = 188,
-            mass = "77",
-            hairColor = "Blonde",
-            skinColor = "White"
-        ),
-        {}
-    )
-}
+//@Preview(showBackground = true)
+//@Composable
+//fun CharacterCardPreview() {
+//    CharacterCard(
+//        CharacterUiModel(
+//            name = "Luke Skywalker",
+//            height = 188,
+//            mass = "77",
+//            hairColor = "Blonde",
+//            skinColor = "White"
+//        ),
+//        {}
+//    )
+//}
 
 
 @Composable
@@ -44,11 +44,11 @@ fun CharacterCard(
         Column(
             modifier = Modifier.padding(8.dp)
         ) {
-            Text(text = character.name)
+            Text(text = character.name.toString())
             Text(text = character.height.toString())
-            Text(text = character.mass)
-            Text(text = character.hairColor)
-            Text(text = character.skinColor)
+            Text(text = character.mass.toString())
+            Text(text = character.hairColor.toString())
+            Text(text = character.skinColor.toString())
         }
     }
 }
