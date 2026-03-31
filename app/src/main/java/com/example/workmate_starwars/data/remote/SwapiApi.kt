@@ -11,12 +11,12 @@ interface SwapiApi {
     @GET("people/")
     suspend fun getCharacters(
         @Query("page") page: Int = 1
-    ): Result<CharacterListResponse>
+    ): Response<CharacterListResponse>
 
     // Поиск персонажа по имени
     @GET("people/")
     suspend fun searchCharacters(
-        @Query("search") query: String
+        @Query("search") query: String?
     ): Response<CharacterListResponse>
 
     // Детальная информация по конкретному ID

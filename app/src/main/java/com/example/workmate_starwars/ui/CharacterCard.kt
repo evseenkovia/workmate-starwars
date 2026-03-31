@@ -1,6 +1,7 @@
 package com.example.workmate_starwars.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -36,19 +37,21 @@ fun CharacterCard(
     onClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() },
         shape = RoundedCornerShape(8.dp),
         colors = CardDefaults.cardColors(),
         border = BorderStroke(1.dp, Color.Gray),
-    ){
+    ) {
         Column(
             modifier = Modifier.padding(8.dp)
         ) {
-            Text(text = character.name.toString())
-            Text(text = character.height.toString())
-            Text(text = character.mass.toString())
-            Text(text = character.hairColor.toString())
-            Text(text = character.skinColor.toString())
+            Text(text = character.name)
+            Text(text = character.height)
+            Text(text = character.mass)
+            Text(text = character.hairColor)
+            Text(text = character.skinColor)
         }
     }
 }

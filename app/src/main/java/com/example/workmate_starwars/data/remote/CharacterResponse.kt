@@ -2,7 +2,6 @@ package com.example.workmate_starwars.data.remote
 
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.SerialName
 
 @Serializable
 data class CharacterResponse(
