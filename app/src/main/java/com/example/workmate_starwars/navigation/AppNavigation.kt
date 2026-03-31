@@ -21,10 +21,14 @@ fun StarWarsApp() {
         entryProvider = { key ->
             when (key) {
                 is CharacterList -> NavEntry(key) {
-                    CharacterListScreen()
+                    CharacterListScreen( onCharacterClick = { id ->
+                        backStack.add(CharacterDetail(id))
+                    }
+
+                    )
                 }
                 is CharacterDetail -> NavEntry(key) {
-                    CharacterDetailScreen()
+                    CharacterDetailScreen(key.id)
                 }
                 else -> NavEntry(Unit) {
                     // empty state? - error screen

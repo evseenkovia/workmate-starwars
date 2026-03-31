@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-fun CharacterDetailScreen(){
+fun CharacterDetailScreen(characterId: Int) {
     Scaffold(
         modifier = Modifier,
         topBar = {},
