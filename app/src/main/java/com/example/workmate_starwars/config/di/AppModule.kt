@@ -4,6 +4,7 @@ import com.example.workmate_starwars.data.remote.SwapiApi
 import com.example.workmate_starwars.domain.CharacterRepository
 import com.example.workmate_starwars.domain.CharacterRepositoryImpl
 import com.example.workmate_starwars.ui.CharacterListViewModel
+import com.example.workmate_starwars.ui.details.DetailsViewModel
 import okhttp3.ConnectionPool
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -41,4 +42,5 @@ val appModule = module {
     single<CharacterRepository> { CharacterRepositoryImpl(get()) }
     // ViewModel
     viewModel { CharacterListViewModel(get()) }
+    viewModel { DetailsViewModel(get()) }
 }
