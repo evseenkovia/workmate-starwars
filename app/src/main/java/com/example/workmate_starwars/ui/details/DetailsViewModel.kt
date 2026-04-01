@@ -13,29 +13,14 @@ class DetailsViewModel(
     private val characterRepository: CharacterRepository
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(CharacterDetailState())
-    val state: StateFlow<CharacterDetailState> = _state.asStateFlow()
+    private val _state = MutableStateFlow(DetailsState())
+    val state: StateFlow<DetailsState> = _state.asStateFlow()
 
     fun loadCharacter(characterId: Int) {
-        // Сначала проверяем в кэше
-        val cachedCharacter = characterRepository.getCharacterFromCache(characterId)
-
-        if (cachedCharacter != null && _state.value.character?.id != characterId) {
-            // Если есть в кэше и это не тот же персонаж - отображаем
-            _state.update {
-                it.copy(
-                    character = cachedCharacter,
-                    isLoading = false,
-                    error = null
-                )
-            }
-        }
-
-        // Всегда загружаем актуальные данные из сети
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
 
-            val result = characterRepository.getById(characterId)
+            val result = characterRepository.getEnrichedCharacter(characterId)
 
             result.onSuccess { character ->
                 _state.update {

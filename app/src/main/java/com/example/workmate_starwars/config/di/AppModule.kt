@@ -1,8 +1,18 @@
 package com.example.workmate_starwars.config.di
 
-import com.example.workmate_starwars.data.remote.SwapiApi
+import com.example.workmate_starwars.data.remote.service.SwapiApiService
 import com.example.workmate_starwars.domain.CharacterRepository
 import com.example.workmate_starwars.domain.CharacterRepositoryImpl
+import com.example.workmate_starwars.domain.FilmRepository
+import com.example.workmate_starwars.domain.FilmRepositoryImpl
+import com.example.workmate_starwars.domain.PlanetRepository
+import com.example.workmate_starwars.domain.PlanetRepositoryImpl
+import com.example.workmate_starwars.domain.SpeciesRepository
+import com.example.workmate_starwars.domain.SpeciesRepositoryImpl
+import com.example.workmate_starwars.domain.StarshipRepository
+import com.example.workmate_starwars.domain.StarshipRepositoryImpl
+import com.example.workmate_starwars.domain.VehicleRepository
+import com.example.workmate_starwars.domain.VehicleRepositoryImpl
 import com.example.workmate_starwars.ui.CharacterListViewModel
 import com.example.workmate_starwars.ui.details.DetailsViewModel
 import okhttp3.ConnectionPool
@@ -20,11 +30,9 @@ val appModule = module {
     val okHttpClient = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
-        // Добавьте это:
-        .connectionPool(ConnectionPool(0, 1, TimeUnit.NANOSECONDS)) // Отключает пул (для теста)
-        .protocols(listOf(Protocol.HTTP_1_1)) // Принудительно используем только HTTP 1.1 (решает проблемы с HTTP/2)
+        .connectionPool(ConnectionPool(0, 1, TimeUnit.NANOSECONDS))
+        .protocols(listOf(Protocol.HTTP_1_1))
         .build()
-
 
     // Retrofit
     single<Retrofit> {
@@ -34,13 +42,30 @@ val appModule = module {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
+
     // Api Service
-    single<SwapiApi> {
-        get<Retrofit>().create(SwapiApi::class.java)
+    single<SwapiApiService> {
+        get<Retrofit>().create(SwapiApiService::class.java)
     }
-    // Repository
-    single<CharacterRepository> { CharacterRepositoryImpl(get()) }
-    // ViewModel
+
+    // Repositories
+    single<PlanetRepository> { PlanetRepositoryImpl(get()) }
+    single<FilmRepository> { FilmRepositoryImpl(get()) }
+    single<SpeciesRepository> { SpeciesRepositoryImpl(get()) }
+    single<VehicleRepository> { VehicleRepositoryImpl(get()) }
+    single<StarshipRepository> { StarshipRepositoryImpl(get()) }
+    single<CharacterRepository> {
+        CharacterRepositoryImpl(
+            apiService = get(),
+            planetRepository = get(),
+            filmRepository = get(),
+            speciesRepository = get(),
+            vehicleRepository = get(),
+            starshipRepository = get()
+        )
+    }
+
+    // ViewModels
     viewModel { CharacterListViewModel(get()) }
     viewModel { DetailsViewModel(get()) }
 }

@@ -1,4 +1,4 @@
-package com.example.workmate_starwars.data.remote
+package com.example.workmate_starwars.data.remote.responses
 
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable

@@ -28,6 +28,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.workmate_starwars.ui.model.CharacterUiModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
